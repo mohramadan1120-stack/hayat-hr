@@ -1,0 +1,35 @@
+import Header from "./components/Header";
+import Footer from "./components/Footer";
+import Sidebar from "./components/Sidebar";
+import Layout from "./components/Layout";
+import { Routes, Route } from "react-router-dom";
+import People from "./pages/People";
+import Attendance from "./pages/Attendance";
+import OfferLetter from "./pages/OfferLetter";
+import Overview from "./pages/Overview";
+import Settings from "./pages/Settings";
+import Settlement from "./pages/Settlement";
+
+function App() {
+  return (
+    <div className="min-h-screen flex flex-col">
+      <Header></Header>
+      <div className="flex flex-1">
+        <Sidebar />
+        <Routes>
+          <Route element={<Layout />}>
+            <Route path="/" element={<Overview />}></Route>
+            <Route path="/offer-letters" element={<OfferLetter />}></Route>
+            <Route path="/attendance" element={<Attendance />}></Route>
+            <Route path="/people" element={<People />}></Route>
+            <Route path="/settings" element={<Settings />}></Route>
+            <Route path="/settlements" element={<Settlement />}></Route>
+          </Route>
+        </Routes>
+      </div>
+      <Footer></Footer>
+    </div>
+  );
+}
+
+export default App;

@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-primary: var(--primary);
+  --color-soft: var(--soft);
+  --color-content: var(--content);
+  --color-clay: var(--clay);
+  --font-sans: "Inter", "Cairo", system-ui, sans-serif;
+}
+
+:root {
+  --paper: #f1f3f5;
+  --line: #dde1e6;
+  --ink: #23272b;
+  --primary: #17594d;
+  --soft: #5b636b;
+  --content: #ffffff;
+  --clay: #b8512f;
+}
+
+.dark {
+  --paper: #1b1f23;
+  --line: #2b3137;
+  --ink: #e8ebee;
+  --primary: #4fb59f;
+  --soft: #a3acb4;
+  --content: #121518;
+  --clay: #e8825f;
+}
