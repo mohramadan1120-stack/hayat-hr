@@ -1,14 +1,16 @@
 import useTheme from "../hooks/useTheme";
 import useLanguage from "../hooks/useLanguage";
+import { useTranslation } from "react-i18next";
 
 // Header: the top bar with the brand name, the theme, and the language Arabic and English.
 function Header() {
   const { theme, setTheme } = useTheme();
   const { language, setLanguage } = useLanguage();
+  const { t } = useTranslation();
   return (
     <>
       <header className="bg-paper h-17 px-12 flex items-center border-b border-line justify-between">
-        <span className="text-primary font-bold text-2xl ">Hayat HR</span>
+        <span className="text-primary font-bold text-2xl ">{t("hayat-hr")}</span>
         <div className="flex items-center gap-5">
           {/* The button of the dark and light mode, it switches the page between light mode and dark mode, and shows a moon or a sun.  */}
           <button

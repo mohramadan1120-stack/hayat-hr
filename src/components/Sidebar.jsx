@@ -1,14 +1,16 @@
 import { NavLink } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
-// Sidebar shows a link for every page and highlights the page the user is on.
+// Sidebar: shows a link to every page, with names from the dictionary, and highlights the current page.
 function Sidebar() {
+  const { t } = useTranslation();
   const links = [
-    { label: "Overview", to: "/" },
-    { label: "People", to: "/people" },
-    { label: "Attendance", to: "/attendance" },
-    { label: "Settlements", to: "/settlements" },
-    { label: "Offer letters", to: "/offer-letters" },
-    { label: "Settings", to: "/settings" },
+    { label: t("overview"), to: "/" },
+    { label: t("people"), to: "/people" },
+    { label: t("attendance"), to: "/attendance" },
+    { label: t("settlements"), to: "/settlements" },
+    { label: t("offer letters"), to: "/offer-letters" },
+    { label: t("settings"), to: "/settings" },
   ];
   return (
     <>
