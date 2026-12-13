@@ -1,5 +1,7 @@
+import { useTranslation } from "react-i18next";
 function OfferLetter() {
-  return <h1>Offer Letter</h1>;
+  const { t } = useTranslation();
+  return <h1>{t("offerLetters")}</h1>;
 }
 
 export default OfferLetter;

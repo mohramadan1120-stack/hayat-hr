@@ -1,5 +1,63 @@
+import { useTranslation } from "react-i18next";
+// People: it shows the title, later, the table of employees. We use it to create, update, and delete employees
 function People() {
-  return <h1>People</h1>;
+  const employees = [
+    { id: 1, employeeId: "EMP-001", firstName: "Ahmed", lastName: "Al-Naimi", jobTitle: "Senior Accountant", departmentName: "Finance", hireDate: "2021-03-12", basicSalary: 18500 },
+    { id: 2, employeeId: "EMP-002", firstName: "Sara", lastName: "Khalil", jobTitle: "HR Specialist", departmentName: "People and Culture", hireDate: "2022-07-01", basicSalary: 14200 },
+    { id: 3, employeeId: "EMP-003", firstName: "Omar", lastName: "Hassan", jobTitle: "Software Developer", departmentName: "Technology", hireDate: "2020-11-15", basicSalary: 16800 },
+  ];
+  const { t } = useTranslation();
+  return (
+    <>
+      <div>
+        <h1 className="font-bold text-2xl">{t("people")}</h1>
+        <p className="text-soft text-sm mt-1">24 people across 5 teams. Pick someone to see their pay and leave details.</p>
+      </div>
+      <div className="flex gap-3 mt-6 border-b border-t border-line py-4">
+        <input type="text" placeholder="Search by name or ID" className="border-line border rounded-md bg-content px-3 w-72 h-9.5 text-ink " />
+        <select className="border border-line rounded-md bg-content px-3 w-44 h-9.5 text-ink">
+          <option value="all">All teams</option>
+          <option value="first">First</option>
+          <option value="second">Second</option>
+        </select>
+        <button className="bg-primary rounded-md px-4 text-paper h-9.5 cursor-pointer ms-auto">Add a person</button>
+      </div>
+      <table className="w-full text-start mt-2">
+        <thead className="text-xs text-soft uppercase">
+          <tr className="border-b border-line">
+            <th className="py-3 text-start">name</th>
+            <th className="py-3 text-start">role</th>
+            <th className="py-3 text-start">team</th>
+            <th className="py-3 text-start">joined</th>
+            <th className="py-3 text-start">basic salary</th>
+            <th className="py-3 text-start"></th>
+          </tr>
+        </thead>
+        <tbody>
+          {employees.map((employee) => (
+            <tr className="border-b border-line" key={employee.id}>
+              <td className="py-4">
+                <p>
+                  {employee.firstName} {employee.lastName}
+                </p>{" "}
+                <p className="text-soft text-xs">{employee.employeeId}</p>
+              </td>
+              <td className="py-4">{employee.jobTitle}</td>
+              <td className="py-4">{employee.departmentName}</td>
+              <td className="py-4">{new Date(employee.hireDate).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" })}</td>
+              <td className="py-4">QAR {employee.basicSalary.toLocaleString()}</td>
+              <td className="py-4">
+                <div className="flex gap-3">
+                  <button className="cursor-pointer">Edit</button>
+                  <button className="cursor-pointer text-danger">Remove</button>
+                </div>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </>
+  );
 }
 
 export default People;

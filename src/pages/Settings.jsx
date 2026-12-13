@@ -1,5 +1,8 @@
+import { useTranslation } from "react-i18next";
+
 function Settings() {
-  return <h1>Settings</h1>;
+  const { t } = useTranslation();
+  return <h1>{t("settings")}</h1>;
 }
 
 export default Settings;

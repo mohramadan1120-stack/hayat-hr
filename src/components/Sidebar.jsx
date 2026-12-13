@@ -9,7 +9,7 @@ function Sidebar() {
     { label: t("people"), to: "/people" },
     { label: t("attendance"), to: "/attendance" },
     { label: t("settlements"), to: "/settlements" },
-    { label: t("offer letters"), to: "/offer-letters" },
+    { label: t("offerLetters"), to: "/offer-letters" },
     { label: t("settings"), to: "/settings" },
   ];
   return (

@@ -1,5 +1,8 @@
+import { useTranslation } from "react-i18next";
+
 function Settlement() {
-  return <h1>Settlement</h1>;
+  const { t } = useTranslation();
+  return <h1>{t("settlements")}</h1>;
 }
 
 export default Settlement;

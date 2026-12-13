@@ -1,5 +1,8 @@
+import { useTranslation } from "react-i18next";
+
 function Attendance() {
-  return <h1>Attendance</h1>;
+  const { t } = useTranslation();
+  return <h1>{t("attendance")}</h1>;
 }
 
 export default Attendance;

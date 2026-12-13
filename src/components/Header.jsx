@@ -29,8 +29,8 @@ function Header() {
                 <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
               </svg>
             )}
-            {/* The language button, it shows the active language is bold for English and Arabic , underline effect, and page direction */}
           </button>
+          {/* The language button, it shows the active language is bold for English and Arabic , underline effect, and page direction */}
           <div className="text-soft text-sm flex gap-1">
             <button onClick={() => setLanguage("en")} className={language === "en" ? "font-bold text-ink cursor-pointer border-b border-b-transparent hover:border-b-clay" : "cursor-pointer border-b border-b-transparent hover:border-b-clay"}>
               English

@@ -7,7 +7,7 @@ function Footer() {
         className="flex justify-center items-center bg-paper 
       border-t border-line h-14 text-sm text-soft"
       >
-        {t("© 2026 Hayat HR. All rights reserved.")}
+        {t("footer")}
       </footer>
     </>
   );

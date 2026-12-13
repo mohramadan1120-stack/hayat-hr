@@ -8,6 +8,7 @@
   --color-soft: var(--soft);
   --color-content: var(--content);
   --color-clay: var(--clay);
+  --color-danger: var(--danger);
   --font-sans: "Inter", "Cairo", system-ui, sans-serif;
 }
 
@@ -19,6 +20,7 @@
   --soft: #5b636b;
   --content: #ffffff;
   --clay: #b8512f;
+  --danger: #c62828;
 }
 
 .dark {
@@ -29,4 +31,5 @@
   --soft: #a3acb4;
   --content: #121518;
   --clay: #e8825f;
+  --danger: #ef8a8a;
 }
