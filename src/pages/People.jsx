@@ -37,19 +37,24 @@ function People() {
           {employees.map((employee) => (
             <tr className="border-b border-line" key={employee.id}>
               <td className="py-4">
-                <p>
-                  {employee.firstName} {employee.lastName}
-                </p>{" "}
-                <p className="text-soft text-xs">{employee.employeeId}</p>
+                <div className="flex items-center gap-3">
+                  <div className="size-9.5 rounded-full bg-paper flex items-center justify-center font-bold">{employee.firstName[0]}</div>
+                  <div>
+                    <p className="font-bold text-sm">
+                      {employee.firstName} {employee.lastName}
+                    </p>
+                    <p className="text-soft text-xs">{employee.employeeId}</p>
+                  </div>
+                </div>
               </td>
-              <td className="py-4">{employee.jobTitle}</td>
-              <td className="py-4">{employee.departmentName}</td>
-              <td className="py-4">{new Date(employee.hireDate).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" })}</td>
-              <td className="py-4">QAR {employee.basicSalary.toLocaleString()}</td>
-              <td className="py-4">
+              <td className="py-4 text-sm">{employee.jobTitle}</td>
+              <td className="py-4 text-sm">{employee.departmentName}</td>
+              <td className="py-4 text-sm">{new Date(employee.hireDate).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" })}</td>
+              <td className="py-4 text-sm font-bold">QAR {employee.basicSalary.toLocaleString()}</td>
+              <td className="py-4 text-sm">
                 <div className="flex gap-3">
-                  <button className="cursor-pointer">Edit</button>
-                  <button className="cursor-pointer text-danger">Remove</button>
+                  <button className="cursor-pointer text-primary font-semibold">Edit</button>
+                  <button className="cursor-pointer text-clay font-semibold">Remove</button>
                 </div>
               </td>
             </tr>
