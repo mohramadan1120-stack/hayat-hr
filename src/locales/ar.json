@@ -20,6 +20,7 @@
     "edit": "تعديل",
     "remove": "حذف",
     "currency": "ر.ق",
+    "noResults": "لا يوجد أشخاص",
     "teams": {
       "finance": "المالية",
       "peopleAndCulture": "الموارد البشرية",

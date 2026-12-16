@@ -20,6 +20,7 @@
     "edit": "Edit",
     "remove": "Remove",
     "currency": "QAR",
+    "noResults": "noResults",
     "teams": {
       "finance": "Finance",
       "peopleAndCulture": "People and Culture",

@@ -16,8 +16,10 @@ function People() {
   ];
   const { t, i18n } = useTranslation();
   const dateLocale = i18n.language === "en" ? "en-GB" : i18n.language;
+  const [searchText, setSearchText] = useState("");
+  const search = searchText.toLowerCase();
   const [selectedTeam, setSelectedTeam] = useState("all");
-  const filteredEmployees = employees.filter((employee) => selectedTeam === "all" || teamKeys[employee.departmentName] === selectedTeam);
+  const filteredEmployees = employees.filter((employee) => (selectedTeam === "all" || teamKeys[employee.departmentName] === selectedTeam) && `${employee.firstName} ${employee.lastName}`.toLowerCase().includes(search));
   return (
     <>
       <div>
@@ -25,7 +27,7 @@ function People() {
         <p className="text-soft text-sm mt-1">{t("peoplePage.subtitle")}</p>
       </div>
       <div className="flex gap-3 mt-6 border-b border-t border-line py-4">
-        <input type="text" placeholder={t("peoplePage.searchPlaceholder")} className="border-line border rounded-md bg-content px-3 w-72 h-9.5 text-ink " />
+        <input value={searchText} onChange={(event) => setSearchText(event.target.value)} type="text" placeholder={t("peoplePage.searchPlaceholder")} className="border-line border rounded-md bg-content px-3 w-72 h-9.5 text-ink " />
         <select value={selectedTeam} onChange={(event) => setSelectedTeam(event.target.value)} className="border border-line rounded-md bg-content px-3 w-44 h-9.5 text-ink">
           <option value="all">{t("peoplePage.allTeams")}</option>
           <option value="finance">{t("peoplePage.teams.finance")}</option>
@@ -82,6 +84,7 @@ function People() {
           ))}
         </tbody>
       </table>
+      {filteredEmployees.length === 0 && <p>{t("peoplePage.noResults")}</p>}
     </>
   );
 }
