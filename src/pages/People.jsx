@@ -1,8 +1,12 @@
 import { useTranslation } from "react-i18next";
+import { useState } from "react";
+
 // avatarColors holds the background and letter colors for the name circles, in one place, so the style is easy to change.
 const avatarColors = ["bg-av1 text-av1-text", "bg-av2 text-av2-text", "bg-av3 text-av3-text", "bg-av4 text-av4-text"];
 // teamColors holds a dot color for each department, so the same team always gets the same color.
 const teamColors = { Finance: "bg-primary", "People and Culture": "bg-clay", Technology: "bg-tech", Operations: "bg-ops", Sales: "bg-sales" };
+// teamKeys connects the team text from the data to the translation key. so the same team text can be compared with the dropdown value and translated
+const teamKeys = { Finance: "finance", "People and Culture": "peopleAndCulture", Technology: "technology", Operations: "operations", Sales: "sales" };
 // People: it shows the title, later, the table of employees. We use it to create, update, and delete employees
 function People() {
   const employees = [
@@ -12,6 +16,8 @@ function People() {
   ];
   const { t, i18n } = useTranslation();
   const dateLocale = i18n.language === "en" ? "en-GB" : i18n.language;
+  const [selectedTeam, setSelectedTeam] = useState("all");
+  const filteredEmployees = employees.filter((employee) => selectedTeam === "all" || teamKeys[employee.departmentName] === selectedTeam);
   return (
     <>
       <div>
@@ -20,10 +26,13 @@ function People() {
       </div>
       <div className="flex gap-3 mt-6 border-b border-t border-line py-4">
         <input type="text" placeholder={t("peoplePage.searchPlaceholder")} className="border-line border rounded-md bg-content px-3 w-72 h-9.5 text-ink " />
-        <select className="border border-line rounded-md bg-content px-3 w-44 h-9.5 text-ink">
+        <select value={selectedTeam} onChange={(event) => setSelectedTeam(event.target.value)} className="border border-line rounded-md bg-content px-3 w-44 h-9.5 text-ink">
           <option value="all">{t("peoplePage.allTeams")}</option>
-          <option value="first">{t("peoplePage.first")}</option>
-          <option value="second">{t("peoplePage.second")}</option>
+          <option value="finance">{t("peoplePage.teams.finance")}</option>
+          <option value="peopleAndCulture">{t("peoplePage.teams.peopleAndCulture")}</option>
+          <option value="technology">{t("peoplePage.teams.technology")}</option>
+          <option value="operations">{t("peoplePage.teams.operations")}</option>
+          <option value="sales">{t("peoplePage.teams.sales")}</option>
         </select>
         <button className="bg-primary rounded-md px-4 text-paper h-9.5 cursor-pointer ms-auto">{t("peoplePage.AddPerson")}</button>
       </div>
@@ -39,7 +48,7 @@ function People() {
           </tr>
         </thead>
         <tbody>
-          {employees.map((employee, index) => (
+          {filteredEmployees.map((employee, index) => (
             <tr className="border-b border-line" key={employee.id}>
               <td className="py-4">
                 <div className="flex items-center gap-3">
@@ -56,7 +65,7 @@ function People() {
               <td className="py-4 text-sm">
                 <div className="flex items-center gap-2">
                   <div className={`size-2 rounded-full ${teamColors[employee.departmentName]}`}></div>
-                  {employee.departmentName}
+                  {t(`peoplePage.teams.${teamKeys[employee.departmentName]}`)}
                 </div>
               </td>
               <td className="py-4 text-sm">{new Date(employee.hireDate).toLocaleDateString(dateLocale, { day: "2-digit", month: "short", year: "numeric" })}</td>

@@ -17,10 +17,15 @@
     "subtitle": "24 موظفاً في 5 أقسام، اختر موظفاً لتعديل بياناته.",
     "searchPlaceholder": "ابحث بالاسم أو الرقم الوظيفي",
     "allTeams": "كل الأقسام",
-    "first": "الأول",
-    "second": "الثاني",
     "edit": "تعديل",
     "remove": "حذف",
-    "currency": "ر.ق"
+    "currency": "ر.ق",
+    "teams": {
+      "finance": "المالية",
+      "peopleAndCulture": "الموارد البشرية",
+      "technology": "تقنية المعلومات",
+      "operations": "العمليات",
+      "sales": "المبيعات"
+    }
   }
 }
