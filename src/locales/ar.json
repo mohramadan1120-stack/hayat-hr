@@ -6,5 +6,21 @@
   "offerLetters": "خطابات العرض",
   "settings": "الإعدادات",
   "footer": "© 2026 حياة HR جميع الحقوق محفوظة.",
-  "hayat-hr": "حياة HR"
+  "hayat-hr": "حياة HR",
+  "peoplePage": {
+    "name": "الاسم",
+    "role": "المسمى الوظيفي",
+    "team": "القسم",
+    "joined": "تاريخ التعيين",
+    "basicSalary": "الراتب الأساسي",
+    "AddPerson": "إضافة موظف",
+    "subtitle": "24 موظفاً في 5 أقسام، اختر موظفاً لتعديل بياناته.",
+    "searchPlaceholder": "ابحث بالاسم أو الرقم الوظيفي",
+    "allTeams": "كل الأقسام",
+    "first": "الأول",
+    "second": "الثاني",
+    "edit": "تعديل",
+    "remove": "حذف",
+    "currency": "ر.ق"
+  }
 }

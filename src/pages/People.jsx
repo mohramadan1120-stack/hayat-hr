@@ -10,30 +10,31 @@ function People() {
     { id: 2, employeeId: "EMP-002", firstName: "Sara", lastName: "Khalil", jobTitle: "HR Specialist", departmentName: "People and Culture", hireDate: "2022-07-01", basicSalary: 14200 },
     { id: 3, employeeId: "EMP-003", firstName: "Omar", lastName: "Hassan", jobTitle: "Software Developer", departmentName: "Technology", hireDate: "2020-11-15", basicSalary: 16800 },
   ];
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const dateLocale = i18n.language === "en" ? "en-GB" : i18n.language;
   return (
     <>
       <div>
         <h1 className="font-bold text-2xl">{t("people")}</h1>
-        <p className="text-soft text-sm mt-1">24 people across 5 teams. Pick someone to see their pay and leave details.</p>
+        <p className="text-soft text-sm mt-1">{t("peoplePage.subtitle")}</p>
       </div>
       <div className="flex gap-3 mt-6 border-b border-t border-line py-4">
-        <input type="text" placeholder="Search by name or ID" className="border-line border rounded-md bg-content px-3 w-72 h-9.5 text-ink " />
+        <input type="text" placeholder={t("peoplePage.searchPlaceholder")} className="border-line border rounded-md bg-content px-3 w-72 h-9.5 text-ink " />
         <select className="border border-line rounded-md bg-content px-3 w-44 h-9.5 text-ink">
-          <option value="all">All teams</option>
-          <option value="first">First</option>
-          <option value="second">Second</option>
+          <option value="all">{t("peoplePage.allTeams")}</option>
+          <option value="first">{t("peoplePage.first")}</option>
+          <option value="second">{t("peoplePage.second")}</option>
         </select>
-        <button className="bg-primary rounded-md px-4 text-paper h-9.5 cursor-pointer ms-auto">Add a person</button>
+        <button className="bg-primary rounded-md px-4 text-paper h-9.5 cursor-pointer ms-auto">{t("peoplePage.AddPerson")}</button>
       </div>
       <table className="w-full text-start mt-2">
         <thead className="text-xs text-soft uppercase">
           <tr className="border-b border-line">
-            <th className="py-3 text-start">name</th>
-            <th className="py-3 text-start">role</th>
-            <th className="py-3 text-start">team</th>
-            <th className="py-3 text-start">joined</th>
-            <th className="py-3 text-start">basic salary</th>
+            <th className="py-3 text-start">{t("peoplePage.name")}</th>
+            <th className="py-3 text-start">{t("peoplePage.role")}</th>
+            <th className="py-3 text-start">{t("peoplePage.team")}</th>
+            <th className="py-3 text-start">{t("peoplePage.joined")}</th>
+            <th className="py-3 text-start">{t("peoplePage.basicSalary")}</th>
             <th className="py-3 text-start"></th>
           </tr>
         </thead>
@@ -58,12 +59,14 @@ function People() {
                   {employee.departmentName}
                 </div>
               </td>
-              <td className="py-4 text-sm">{new Date(employee.hireDate).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" })}</td>
-              <td className="py-4 text-sm font-bold">QAR {employee.basicSalary.toLocaleString()}</td>
+              <td className="py-4 text-sm">{new Date(employee.hireDate).toLocaleDateString(dateLocale, { day: "2-digit", month: "short", year: "numeric" })}</td>
+              <td className="py-4 text-sm font-semibold">
+                {employee.basicSalary.toLocaleString()} {t("peoplePage.currency")}
+              </td>
               <td className="py-4 text-sm">
                 <div className="flex gap-3">
-                  <button className="cursor-pointer text-primary font-semibold">Edit</button>
-                  <button className="cursor-pointer text-clay font-semibold">Remove</button>
+                  <button className="cursor-pointer text-primary font-semibold">{t("peoplePage.edit")}</button>
+                  <button className="cursor-pointer text-clay font-semibold">{t("peoplePage.remove")}</button>
                 </div>
               </td>
             </tr>

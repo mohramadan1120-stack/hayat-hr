@@ -3,8 +3,24 @@
   "people": "People",
   "attendance": "Attendance",
   "settlements": "Settlements",
-  "offerLetters": "Offer letter",
+  "offerLetters": "Offer letters",
   "settings": "Settings",
   "footer": "© 2026 Hayat HR. All rights reserved.",
-  "hayat-hr": "Hayat HR"
+  "hayat-hr": "Hayat HR",
+  "peoplePage": {
+    "name": "Name",
+    "role": "Role",
+    "team": "Team",
+    "joined": "Joined",
+    "basicSalary": "Basic salary",
+    "AddPerson": "Add a person ",
+    "subtitle": "24 people across 5 teams. Pick someone to see their pay and leave details.",
+    "searchPlaceholder": "Search by name or ID",
+    "allTeams": "All teams",
+    "first": "First",
+    "last": "Second",
+    "edit": "Edit",
+    "remove": "Remove",
+    "currency": "QAR"
+  }
 }
