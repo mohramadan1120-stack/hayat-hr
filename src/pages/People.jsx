@@ -1,4 +1,8 @@
 import { useTranslation } from "react-i18next";
+// avatarColors holds the background and letter colors for the name circles, in one place, so the style is easy to change.
+const avatarColors = ["bg-av1 text-av1-text", "bg-av2 text-av2-text", "bg-av3 text-av3-text", "bg-av4 text-av4-text"];
+// teamColors holds a dot color for each department, so the same team always gets the same color.
+const teamColors = { Finance: "bg-primary", "People and Culture": "bg-clay", Technology: "bg-tech", Operations: "bg-ops", Sales: "bg-sales" };
 // People: it shows the title, later, the table of employees. We use it to create, update, and delete employees
 function People() {
   const employees = [
@@ -34,11 +38,11 @@ function People() {
           </tr>
         </thead>
         <tbody>
-          {employees.map((employee) => (
+          {employees.map((employee, index) => (
             <tr className="border-b border-line" key={employee.id}>
               <td className="py-4">
                 <div className="flex items-center gap-3">
-                  <div className="size-9.5 rounded-full bg-paper flex items-center justify-center font-bold">{employee.firstName[0]}</div>
+                  <div className={`size-9.5 rounded-full flex items-center justify-center font-bold ${avatarColors[index]}`}>{employee.firstName[0]}</div>
                   <div>
                     <p className="font-bold text-sm">
                       {employee.firstName} {employee.lastName}
@@ -48,7 +52,12 @@ function People() {
                 </div>
               </td>
               <td className="py-4 text-sm">{employee.jobTitle}</td>
-              <td className="py-4 text-sm">{employee.departmentName}</td>
+              <td className="py-4 text-sm">
+                <div className="flex items-center gap-2">
+                  <div className={`size-2 rounded-full ${teamColors[employee.departmentName]}`}></div>
+                  {employee.departmentName}
+                </div>
+              </td>
               <td className="py-4 text-sm">{new Date(employee.hireDate).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" })}</td>
               <td className="py-4 text-sm font-bold">QAR {employee.basicSalary.toLocaleString()}</td>
               <td className="py-4 text-sm">

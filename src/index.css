@@ -9,6 +9,17 @@
   --color-content: var(--content);
   --color-clay: var(--clay);
   --color-danger: var(--danger);
+  --color-tech: var(--tech);
+  --color-ops: var(--ops);
+  --color-sales: var(--sales);
+  --color-av1: var(--av1);
+  --color-av1-text: var(--av1-text);
+  --color-av2: var(--av2);
+  --color-av2-text: var(--av2-text);
+  --color-av3: var(--av3);
+  --color-av3-text: var(--av3-text);
+  --color-av4: var(--av4);
+  --color-av4-text: var(--av4-text);
   --font-sans: "Inter", "Cairo", system-ui, sans-serif;
 }
 
@@ -21,6 +32,17 @@
   --content: #ffffff;
   --clay: #b8512f;
   --danger: #c62828;
+  --tech: #3b5b8c;
+  --ops: #8a6d1f;
+  --sales: #7a3f5c;
+  --av1: #f3d9cc;
+  --av1-text: #7a2f14;
+  --av2: #e4efe9;
+  --av2-text: #0f4a40;
+  --av3: #dfe6ee;
+  --av3-text: #2f4560;
+  --av4: #e3dcef;
+  --av4-text: #46336b;
 }
 
 .dark {
@@ -32,4 +54,15 @@
   --content: #121518;
   --clay: #e8825f;
   --danger: #ef8a8a;
+  --tech: #7fa3d6;
+  --ops: #d4b25c;
+  --sales: #c98aaa;
+  --av1: #4a2a1c;
+  --av1-text: #f3b99c;
+  --av2: #1f3a33;
+  --av2-text: #a8d9c9;
+  --av3: #25344a;
+  --av3-text: #a9c0dd;
+  --av4: #35294d;
+  --av4-text: #c9b8e6;
 }
