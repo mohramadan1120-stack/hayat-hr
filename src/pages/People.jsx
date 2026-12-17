@@ -25,6 +25,8 @@ function People() {
   const [lastName, setLastName] = useState("");
   const [jobTitle, setJobTitle] = useState("");
   const [team, setTeam] = useState("finance");
+  const [hireDate, setHireDate] = useState("");
+  const [basicSalary, setBasicSalary] = useState("");
   return (
     <>
       <div>
@@ -57,6 +59,8 @@ function People() {
             <option value="operations">{t("peoplePage.teams.operations")}</option>
             <option value="sales">{t("peoplePage.teams.sales")}</option>
           </select>
+          <input className="border-line border rounded-md bg-content px-3 h-9.5 text-ink" type="date" value={hireDate} onChange={(event) => setHireDate(event.target.value)} />
+          <input className="border-line border rounded-md bg-content px-3 h-9.5 text-ink" placeholder={t("peoplePage.basicSalary")} type="number" value={basicSalary} onChange={(event) => setBasicSalary(event.target.value)} />
           <button className=" cursor-pointer text-paper bg-primary rounded-md px-4 h-9.5">{t("peoplePage.save")}</button>
           <button className=" cursor-pointer text-soft" onClick={() => setIsFormOpen(false)}>
             {t("peoplePage.cancel")}
