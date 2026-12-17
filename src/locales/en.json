@@ -21,6 +21,8 @@
     "remove": "Remove",
     "currency": "QAR",
     "noResults": "noResults",
+    "save": "Save",
+    "cancel": "Cancel",
     "teams": {
       "finance": "Finance",
       "peopleAndCulture": "People and Culture",

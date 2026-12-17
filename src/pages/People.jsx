@@ -20,6 +20,7 @@ function People() {
   const search = searchText.toLowerCase();
   const [selectedTeam, setSelectedTeam] = useState("all");
   const filteredEmployees = employees.filter((employee) => (selectedTeam === "all" || teamKeys[employee.departmentName] === selectedTeam) && `${employee.firstName} ${employee.lastName}`.toLowerCase().includes(search));
+  const [isFormOpen, setIsFormOpen] = useState(false);
   return (
     <>
       <div>
@@ -36,8 +37,18 @@ function People() {
           <option value="operations">{t("peoplePage.teams.operations")}</option>
           <option value="sales">{t("peoplePage.teams.sales")}</option>
         </select>
-        <button className="bg-primary rounded-md px-4 text-paper h-9.5 cursor-pointer ms-auto">{t("peoplePage.AddPerson")}</button>
+        <button onClick={() => setIsFormOpen(true)} className="bg-primary rounded-md px-4 text-paper h-9.5 cursor-pointer ms-auto">
+          {t("peoplePage.AddPerson")}
+        </button>
       </div>
+      {isFormOpen && (
+        <div className="border border-line rounded-md p-4 mt-4 flex gap-3">
+          <button className=" cursor-pointer text-paper bg-primary rounded-md px-4 h-9.5">{t("peoplePage.save")}</button>
+          <button className=" cursor-pointer text-soft" onClick={() => setIsFormOpen(false)}>
+            {t("peoplePage.cancel")}
+          </button>
+        </div>
+      )}
       <table className="w-full text-start mt-2">
         <thead className="text-xs text-soft uppercase">
           <tr className="border-b border-line">

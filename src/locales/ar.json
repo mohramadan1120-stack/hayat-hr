@@ -21,6 +21,8 @@
     "remove": "حذف",
     "currency": "ر.ق",
     "noResults": "لا يوجد أشخاص",
+    "save": "حفظ",
+    "cancel": "إلغاء",
     "teams": {
       "finance": "المالية",
       "peopleAndCulture": "الموارد البشرية",
