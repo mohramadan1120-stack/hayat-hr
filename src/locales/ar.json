@@ -23,6 +23,9 @@
     "noResults": "لا يوجد أشخاص",
     "save": "حفظ",
     "cancel": "إلغاء",
+    "firstName": "الإسم الأول",
+    "lastName": "الإسم الأخير",
+    "jobTitle": "المسمى الوظيفي",
     "teams": {
       "finance": "المالية",
       "peopleAndCulture": "الموارد البشرية",

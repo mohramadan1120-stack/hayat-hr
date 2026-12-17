@@ -21,6 +21,10 @@ function People() {
   const [selectedTeam, setSelectedTeam] = useState("all");
   const filteredEmployees = employees.filter((employee) => (selectedTeam === "all" || teamKeys[employee.departmentName] === selectedTeam) && `${employee.firstName} ${employee.lastName}`.toLowerCase().includes(search));
   const [isFormOpen, setIsFormOpen] = useState(false);
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
+  const [jobTitle, setJobTitle] = useState("");
+  const [team, setTeam] = useState("finance");
   return (
     <>
       <div>
@@ -42,7 +46,17 @@ function People() {
         </button>
       </div>
       {isFormOpen && (
-        <div className="border border-line rounded-md p-4 mt-4 flex gap-3">
+        <div className="border border-line rounded-md p-4 mt-4 flex gap-3 flex-wrap">
+          <input className="border-line border rounded-md bg-content px-3 h-9.5 text-ink" type="text" placeholder={t("peoplePage.firstName")} value={firstName} onChange={(event) => setFirstName(event.target.value)} />
+          <input className="border-line border rounded-md bg-content px-3 h-9.5 text-ink" type="text" placeholder={t("peoplePage.lastName")} value={lastName} onChange={(event) => setLastName(event.target.value)} />
+          <input className="border-line border rounded-md bg-content px-3 h-9.5 text-ink" type="text" placeholder={t("peoplePage.jobTitle")} value={jobTitle} onChange={(event) => setJobTitle(event.target.value)} />
+          <select className="border border-line rounded-md bg-content px-3 w-44 h-9.5 text-ink" value={team} onChange={(event) => setTeam(event.target.value)}>
+            <option value="finance">{t("peoplePage.teams.finance")}</option>
+            <option value="peopleAndCulture">{t("peoplePage.teams.peopleAndCulture")}</option>
+            <option value="technology">{t("peoplePage.teams.technology")}</option>
+            <option value="operations">{t("peoplePage.teams.operations")}</option>
+            <option value="sales">{t("peoplePage.teams.sales")}</option>
+          </select>
           <button className=" cursor-pointer text-paper bg-primary rounded-md px-4 h-9.5">{t("peoplePage.save")}</button>
           <button className=" cursor-pointer text-soft" onClick={() => setIsFormOpen(false)}>
             {t("peoplePage.cancel")}

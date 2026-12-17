@@ -23,6 +23,9 @@
     "noResults": "noResults",
     "save": "Save",
     "cancel": "Cancel",
+    "firstName": "firstName",
+    "lastName": "lastName",
+    "jobTitle": "jobTitle",
     "teams": {
       "finance": "Finance",
       "peopleAndCulture": "People and Culture",
