@@ -7,13 +7,15 @@ const avatarColors = ["bg-av1 text-av1-text", "bg-av2 text-av2-text", "bg-av3 te
 const teamColors = { Finance: "bg-primary", "People and Culture": "bg-clay", Technology: "bg-tech", Operations: "bg-ops", Sales: "bg-sales" };
 // teamKeys connects the team text from the data to the translation key. so the same team text can be compared with the dropdown value and translated
 const teamKeys = { Finance: "finance", "People and Culture": "peopleAndCulture", Technology: "technology", Operations: "operations", Sales: "sales" };
+// teamNames turns the team key from the form (like "peopleAndCulture") back into the full team text (like "People and Culture"), so the new person is saved the same way as the other people.
+const teamNames = { finance: "Finance", peopleAndCulture: "People and Culture", technology: "Technology", operations: "Operations", sales: "Sales" };
 // People: it shows the title, later, the table of employees. We use it to create, update, and delete employees
 function People() {
-  const employees = [
+  const [employees, setEmployees] = useState([
     { id: 1, employeeId: "EMP-001", firstName: "Ahmed", lastName: "Al-Naimi", jobTitle: "Senior Accountant", departmentName: "Finance", hireDate: "2021-03-12", basicSalary: 18500 },
     { id: 2, employeeId: "EMP-002", firstName: "Sara", lastName: "Khalil", jobTitle: "HR Specialist", departmentName: "People and Culture", hireDate: "2022-07-01", basicSalary: 14200 },
     { id: 3, employeeId: "EMP-003", firstName: "Omar", lastName: "Hassan", jobTitle: "Software Developer", departmentName: "Technology", hireDate: "2020-11-15", basicSalary: 16800 },
-  ];
+  ]);
   const { t, i18n } = useTranslation();
   const dateLocale = i18n.language === "en" ? "en-GB" : i18n.language;
   const [searchText, setSearchText] = useState("");
@@ -27,6 +29,16 @@ function People() {
   const [team, setTeam] = useState("finance");
   const [hireDate, setHireDate] = useState("");
   const [basicSalary, setBasicSalary] = useState("");
+  function handleSave() {
+    setEmployees([...employees, { id: Date.now(), employeeId: "EMP-NEW", firstName, lastName, jobTitle, departmentName: teamNames[team], hireDate, basicSalary: Number(basicSalary) }]);
+    setIsFormOpen(false);
+    setFirstName("");
+    setLastName("");
+    setJobTitle("");
+    setTeam("finance");
+    setHireDate("");
+    setBasicSalary("");
+  }
   return (
     <>
       <div>
@@ -61,7 +73,9 @@ function People() {
           </select>
           <input className="border-line border rounded-md bg-content px-3 h-9.5 text-ink" type="date" value={hireDate} onChange={(event) => setHireDate(event.target.value)} />
           <input className="border-line border rounded-md bg-content px-3 h-9.5 text-ink" placeholder={t("peoplePage.basicSalary")} type="number" value={basicSalary} onChange={(event) => setBasicSalary(event.target.value)} />
-          <button className=" cursor-pointer text-paper bg-primary rounded-md px-4 h-9.5">{t("peoplePage.save")}</button>
+          <button onClick={handleSave} className=" cursor-pointer text-paper bg-primary rounded-md px-4 h-9.5">
+            {t("peoplePage.save")}
+          </button>
           <button className=" cursor-pointer text-soft" onClick={() => setIsFormOpen(false)}>
             {t("peoplePage.cancel")}
           </button>
