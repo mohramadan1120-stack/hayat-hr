@@ -4,11 +4,14 @@ import "./index.css";
 import App from "./App.jsx";
 import { BrowserRouter } from "react-router-dom";
 import "./i18n.js";
+import { EmployeesProvider } from "./context/EmployeesContext.jsx";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <BrowserRouter>
-      <App />
+      <EmployeesProvider>
+        <App />
+      </EmployeesProvider>
     </BrowserRouter>
   </StrictMode>,
 );

@@ -26,6 +26,7 @@
     "firstName": "First Name",
     "lastName": "Last Name",
     "jobTitle": "Job Title",
+    "addPerson": "Add a person",
     "teams": {
       "finance": "Finance",
       "peopleAndCulture": "People and Culture",

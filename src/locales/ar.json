@@ -26,6 +26,7 @@
     "firstName": "الإسم الأول",
     "lastName": "الإسم الأخير",
     "jobTitle": "المسمى الوظيفي",
+    "addPerson": "إضافة شخص",
     "teams": {
       "finance": "المالية",
       "peopleAndCulture": "الموارد البشرية",

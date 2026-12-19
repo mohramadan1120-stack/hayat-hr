@@ -1,5 +1,8 @@
 import { useTranslation } from "react-i18next";
 import { useState } from "react";
+import { useContext } from "react";
+import { Link } from "react-router-dom";
+import { EmployeesContext } from "../context/EmployeesContext";
 
 // avatarColors holds the background and letter colors for the name circles, in one place, so the style is easy to change.
 const avatarColors = ["bg-av1 text-av1-text", "bg-av2 text-av2-text", "bg-av3 text-av3-text", "bg-av4 text-av4-text"];
@@ -11,11 +14,7 @@ const teamKeys = { Finance: "finance", "People and Culture": "peopleAndCulture",
 const teamNames = { finance: "Finance", peopleAndCulture: "People and Culture", technology: "Technology", operations: "Operations", sales: "Sales" };
 // People: it shows the title, later, the table of employees. We use it to create, update, and delete employees
 function People() {
-  const [employees, setEmployees] = useState([
-    { id: 1, employeeId: "EMP-001", firstName: "Ahmed", lastName: "Al-Naimi", jobTitle: "Senior Accountant", departmentName: "Finance", hireDate: "2021-03-12", basicSalary: 18500 },
-    { id: 2, employeeId: "EMP-002", firstName: "Sara", lastName: "Khalil", jobTitle: "HR Specialist", departmentName: "People and Culture", hireDate: "2022-07-01", basicSalary: 14200 },
-    { id: 3, employeeId: "EMP-003", firstName: "Omar", lastName: "Hassan", jobTitle: "Software Developer", departmentName: "Technology", hireDate: "2020-11-15", basicSalary: 16800 },
-  ]);
+  const { employees, setEmployees } = useContext(EmployeesContext);
   const { t, i18n } = useTranslation();
   const dateLocale = i18n.language === "en" ? "en-GB" : i18n.language;
   const [searchText, setSearchText] = useState("");
@@ -55,9 +54,9 @@ function People() {
           <option value="operations">{t("peoplePage.teams.operations")}</option>
           <option value="sales">{t("peoplePage.teams.sales")}</option>
         </select>
-        <button onClick={() => setIsFormOpen(true)} className="bg-primary rounded-md px-4 text-paper h-9.5 cursor-pointer ms-auto">
+        <Link to="/people/new" className="bg-primary rounded-md px-4 text-paper h-9.5 cursor-pointer ms-auto inline-flex items-center">
           {t("peoplePage.AddPerson")}
-        </button>
+        </Link>
       </div>
       {isFormOpen && (
         <div className="border border-line rounded-md p-4 mt-4 flex gap-3 flex-wrap">

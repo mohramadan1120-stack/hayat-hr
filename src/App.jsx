@@ -9,6 +9,7 @@ import OfferLetter from "./pages/OfferLetter";
 import Overview from "./pages/Overview";
 import Settings from "./pages/Settings";
 import Settlement from "./pages/Settlement";
+import AddPerson from "./pages/AddPerson";
 
 function App() {
   return (
@@ -24,6 +25,7 @@ function App() {
             <Route path="/people" element={<People />}></Route>
             <Route path="/settings" element={<Settings />}></Route>
             <Route path="/settlements" element={<Settlement />}></Route>
+            <Route path="/people/new" element={<AddPerson />}></Route>
           </Route>
         </Routes>
       </div>
