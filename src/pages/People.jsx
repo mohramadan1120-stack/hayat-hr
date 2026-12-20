@@ -10,8 +10,6 @@ const avatarColors = ["bg-av1 text-av1-text", "bg-av2 text-av2-text", "bg-av3 te
 const teamColors = { Finance: "bg-primary", "People and Culture": "bg-clay", Technology: "bg-tech", Operations: "bg-ops", Sales: "bg-sales" };
 // teamKeys connects the team text from the data to the translation key. so the same team text can be compared with the dropdown value and translated
 const teamKeys = { Finance: "finance", "People and Culture": "peopleAndCulture", Technology: "technology", Operations: "operations", Sales: "sales" };
-// teamNames turns the team key from the form (like "peopleAndCulture") back into the full team text (like "People and Culture"), so the new person is saved the same way as the other people.
-const teamNames = { finance: "Finance", peopleAndCulture: "People and Culture", technology: "Technology", operations: "Operations", sales: "Sales" };
 // People: it shows the title, later, the table of employees. We use it to create, update, and delete employees
 function People() {
   const { employees, setEmployees } = useContext(EmployeesContext);
@@ -20,23 +18,13 @@ function People() {
   const [searchText, setSearchText] = useState("");
   const search = searchText.toLowerCase();
   const [selectedTeam, setSelectedTeam] = useState("all");
+  const [personToDelete, setPersonToDelete] = useState(null);
   const filteredEmployees = employees.filter((employee) => (selectedTeam === "all" || teamKeys[employee.departmentName] === selectedTeam) && `${employee.firstName} ${employee.lastName}`.toLowerCase().includes(search));
-  const [isFormOpen, setIsFormOpen] = useState(false);
-  const [firstName, setFirstName] = useState("");
-  const [lastName, setLastName] = useState("");
-  const [jobTitle, setJobTitle] = useState("");
-  const [team, setTeam] = useState("finance");
-  const [hireDate, setHireDate] = useState("");
-  const [basicSalary, setBasicSalary] = useState("");
-  function handleSave() {
-    setEmployees([...employees, { id: Date.now(), employeeId: "EMP-NEW", firstName, lastName, jobTitle, departmentName: teamNames[team], hireDate, basicSalary: Number(basicSalary) }]);
-    setIsFormOpen(false);
-    setFirstName("");
-    setLastName("");
-    setJobTitle("");
-    setTeam("finance");
-    setHireDate("");
-    setBasicSalary("");
+
+  // handleRemove: removes the person with this id from the shared list, then closes the popup, so the table stays correct and the popup does not stay open.
+  function handleRemove(id) {
+    setEmployees(employees.filter((employee) => employee.id !== id));
+    setPersonToDelete(null);
   }
   return (
     <>
@@ -58,28 +46,6 @@ function People() {
           {t("peoplePage.AddPerson")}
         </Link>
       </div>
-      {isFormOpen && (
-        <div className="border border-line rounded-md p-4 mt-4 flex gap-3 flex-wrap">
-          <input className="border-line border rounded-md bg-content px-3 h-9.5 text-ink" type="text" placeholder={t("peoplePage.firstName")} value={firstName} onChange={(event) => setFirstName(event.target.value)} />
-          <input className="border-line border rounded-md bg-content px-3 h-9.5 text-ink" type="text" placeholder={t("peoplePage.lastName")} value={lastName} onChange={(event) => setLastName(event.target.value)} />
-          <input className="border-line border rounded-md bg-content px-3 h-9.5 text-ink" type="text" placeholder={t("peoplePage.jobTitle")} value={jobTitle} onChange={(event) => setJobTitle(event.target.value)} />
-          <select className="border border-line rounded-md bg-content px-3 w-44 h-9.5 text-ink" value={team} onChange={(event) => setTeam(event.target.value)}>
-            <option value="finance">{t("peoplePage.teams.finance")}</option>
-            <option value="peopleAndCulture">{t("peoplePage.teams.peopleAndCulture")}</option>
-            <option value="technology">{t("peoplePage.teams.technology")}</option>
-            <option value="operations">{t("peoplePage.teams.operations")}</option>
-            <option value="sales">{t("peoplePage.teams.sales")}</option>
-          </select>
-          <input className="border-line border rounded-md bg-content px-3 h-9.5 text-ink" type="date" value={hireDate} onChange={(event) => setHireDate(event.target.value)} />
-          <input className="border-line border rounded-md bg-content px-3 h-9.5 text-ink" placeholder={t("peoplePage.basicSalary")} type="number" value={basicSalary} onChange={(event) => setBasicSalary(event.target.value)} />
-          <button onClick={handleSave} className=" cursor-pointer text-paper bg-primary rounded-md px-4 h-9.5">
-            {t("peoplePage.save")}
-          </button>
-          <button className=" cursor-pointer text-soft" onClick={() => setIsFormOpen(false)}>
-            {t("peoplePage.cancel")}
-          </button>
-        </div>
-      )}
       <table className="w-full text-start mt-2">
         <thead className="text-xs text-soft uppercase">
           <tr className="border-b border-line">
@@ -118,14 +84,51 @@ function People() {
               </td>
               <td className="py-4 text-sm">
                 <div className="flex gap-3">
-                  <button className="cursor-pointer text-primary font-semibold">{t("peoplePage.edit")}</button>
-                  <button className="cursor-pointer text-clay font-semibold">{t("peoplePage.remove")}</button>
+                  <Link to={`/people/${employee.id}`} className="cursor-pointer text-primary font-semibold">
+                    {t("peoplePage.edit")}
+                  </Link>
+                  <button onClick={() => setPersonToDelete(employee)} className="cursor-pointer text-clay font-semibold">
+                    {t("peoplePage.remove")}
+                  </button>
                 </div>
               </td>
             </tr>
           ))}
         </tbody>
       </table>
+
+      {/* Delete confirmation popup: shown only when personToDelete holds a person. It shows who will be removed, a warning, and the Cancel / Remove buttons. */}
+      {personToDelete && (
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center">
+          <div className="bg-paper border border-line rounded-lg p-8 w-120">
+            <h2 className="font-bold text-2xl">{t("peoplePage.removeTitle")}</h2>
+            <p className="text-soft mt-3">{t("peoplePage.removeWarning")}</p>
+
+            {/* Grey box: the person who will be removed */}
+            <div className="flex items-center gap-4 bg-content rounded-md p-4 mt-6">
+              <span className="flex items-center justify-center size-9.5 rounded-full bg-av1 text-av1-text font-bold">{personToDelete.firstName[0]}</span>
+              <div>
+                <p className="font-bold">
+                  {personToDelete.firstName} {personToDelete.lastName}
+                </p>
+                <p className="text-sm text-soft">
+                  {personToDelete.employeeId} · {personToDelete.jobTitle}
+                </p>
+              </div>
+            </div>
+
+            {/* Buttons: Cancel closes the popup, Remove person deletes him */}
+            <div className="flex items-center justify-end gap-5 mt-6">
+              <button className="cursor-pointer font-semibold" onClick={() => setPersonToDelete(null)}>
+                {t("peoplePage.cancel")}
+              </button>
+              <button className="cursor-pointer bg-danger text-paper rounded-md px-4 h-10.5 font-semibold" onClick={() => handleRemove(personToDelete.id)}>
+                {t("peoplePage.removePerson")}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
       {filteredEmployees.length === 0 && <p>{t("peoplePage.noResults")}</p>}
     </>
   );

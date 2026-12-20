@@ -26,6 +26,7 @@ function App() {
             <Route path="/settings" element={<Settings />}></Route>
             <Route path="/settlements" element={<Settlement />}></Route>
             <Route path="/people/new" element={<AddPerson />}></Route>
+            <Route path="/people/:id" element={<AddPerson />}></Route>
           </Route>
         </Routes>
       </div>
