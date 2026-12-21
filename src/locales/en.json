@@ -59,5 +59,21 @@
       "operations": "Operations",
       "sales": "Sales"
     }
+  },
+  "offerLetterPage": {
+    "subtitle": "Pick a person, add the contract details, and the server writes the letter for you.",
+    "person": "Person",
+    "choosePerson": "Choose a person",
+    "contractTerms": "Contract terms",
+    "contractHint": "Appears as item 6 in the letter.",
+    "travelRoute": "Travel route",
+    "routeHint": "Used for the return air ticket.",
+    "writeLetter": "Write the letter",
+    "note": "Salary, allowances and job title come from the person's record.",
+    "noteEnglish": "The letter is always written in English.",
+    "preview": "Preview",
+    "copy": "Copy",
+    "download": "Download",
+    "previewEmpty": "The letter will appear here."
   }
 }

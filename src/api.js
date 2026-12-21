@@ -33,3 +33,10 @@ export async function addEmployee(person) {
   const data = await response.json();
   return data.employee;
 }
+
+// getOfferLetter: asks the backend to write the offer letter for one person. We send the contract terms and the travel route in the address (after the ?). The backend answers with plain text, not JSON, so we open it with response.text().
+export async function getOfferLetter(id, contractTerms, travelRoute) {
+  const response = await fetch(`${API_URL}/offerletter/generate-offer-letter/${id}?contractTerms=${encodeURIComponent(contractTerms)}&travelRoute=${encodeURIComponent(travelRoute)}`);
+  const letter = await response.text();
+  return letter;
+}

@@ -10,13 +10,16 @@ import Overview from "./pages/Overview";
 import Settings from "./pages/Settings";
 import Settlement from "./pages/Settlement";
 import AddPerson from "./pages/AddPerson";
+import { useState } from "react";
 
 function App() {
+  // menuOpen remembers if the phone menu (the drawer) is open. It starts closed (false). Header and Sidebar both need it, so it lives here in their parent.
+  const [menuOpen, setMenuOpen] = useState(false);
   return (
     <div className="min-h-screen flex flex-col">
-      <Header></Header>
+      <Header onMenuClick={() => setMenuOpen(true)} />
       <div className="flex flex-1">
-        <Sidebar />
+        <Sidebar isOpen={menuOpen} onClose={() => setMenuOpen(false)} />
         <Routes>
           <Route element={<Layout />}>
             <Route path="/" element={<Overview />}></Route>

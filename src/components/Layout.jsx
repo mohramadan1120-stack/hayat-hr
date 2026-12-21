@@ -4,7 +4,7 @@ import { Outlet } from "react-router-dom";
 function Layout() {
   return (
     <>
-      <div className="flex-1 bg-content text-ink p-8">
+      <div className="flex-1 min-w-0 bg-content text-ink p-4 md:p-8">
         <Outlet />
       </div>
     </>

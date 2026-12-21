@@ -104,7 +104,7 @@ function AddPerson() {
 
       {/* Section 1: Personal details */}
       <h2 className={sectionClass}>{t("peoplePage.personalDetails")}</h2>
-      <div className="grid grid-cols-2 gap-6 mt-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
         <div>
           <label className={labelClass}>{t("peoplePage.firstName")} *</label>
           <input className={inputClass} type="text" value={firstName} onChange={(event) => setFirstName(event.target.value)} />
@@ -129,7 +129,7 @@ function AddPerson() {
 
       {/* Section 2: Job */}
       <h2 className={sectionClass}>{t("peoplePage.job")}</h2>
-      <div className="grid grid-cols-2 gap-6 mt-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
         <div>
           <label className={labelClass}>{t("peoplePage.jobTitle")} *</label>
           <input className={inputClass} type="text" value={jobTitle} onChange={(event) => setJobTitle(event.target.value)} />
@@ -152,7 +152,7 @@ function AddPerson() {
 
       {/* Section 3: Monthly pay */}
       <h2 className={sectionClass}>{t("peoplePage.monthlyPay")}</h2>
-      <div className="grid grid-cols-2 gap-6 mt-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
         <div>
           <label className={labelClass}>{t("peoplePage.basicSalary")} *</label>
           <input className={inputClass} type="number" value={basicSalary} onChange={(event) => setBasicSalary(event.target.value)} />
@@ -185,7 +185,7 @@ function AddPerson() {
 
       {/* Section 4: Leave and air ticket */}
       <h2 className={sectionClass}>{t("peoplePage.leaveAndTicket")}</h2>
-      <div className="grid grid-cols-2 gap-6 mt-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
         <div>
           <label className={labelClass}>{t("peoplePage.lastReturnFromLeave")}</label>
           <input className={inputClass} type="date" value={lastReturnFromLeaveDate} onChange={(event) => setLastReturnFromLeaveDate(event.target.value)} />
