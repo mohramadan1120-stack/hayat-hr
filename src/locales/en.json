@@ -75,5 +75,20 @@
     "copy": "Copy",
     "download": "Download",
     "previewEmpty": "The letter will appear here."
+  },
+  "settlementPage": {
+    "subtitle": "Work out leave pay and end of service for one person, based on today's date.",
+    "calculate": "Calculate",
+    "role": "Role",
+    "joined": "Joined",
+    "basicSalary": "Basic salary",
+    "timeWithCompany": "Time with the company",
+    "years": "{{years}} years",
+    "amount": "QAR {{amount}}",
+    "leaveAllowance": "Leave allowance",
+    "leaveWhy": "21 days of basic salary. People who have worked more than 5 years get 28 days.",
+    "endOfService": "End of service",
+    "endWhy": "{{years}} years of service, paid at 21 days of basic salary for each year. Nothing is paid before one full year.",
+    "note": "These are estimates calculated by the server when you press Calculate. They change every day."
   }
 }

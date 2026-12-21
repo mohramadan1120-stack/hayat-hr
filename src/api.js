@@ -40,3 +40,17 @@ export async function getOfferLetter(id, contractTerms, travelRoute) {
   const letter = await response.text();
   return letter;
 }
+
+// getLeaveAllowance: asks the backend to calculate the leave allowance and the air ticket status for one person. The address spelling (Settelment) must match the backend controller exactly.
+export async function getLeaveAllowance(id) {
+  const response = await fetch(`${API_URL}/FinalSettelmentAndLeaveSalary/calculate-leave-allowance/${id}`);
+  const data = await response.json();
+  return data;
+}
+
+// getEndOfService: asks the backend for the end of service money and the years of service for one person. The address spelling (Settelment) must match the backend controller exactly.
+export async function getEndOfService(id) {
+  const response = await fetch(`${API_URL}/FinalSettelmentAndLeaveSalary/calculate-end-of-service/${id}`);
+  const data = await response.json();
+  return data;
+}

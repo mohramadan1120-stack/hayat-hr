@@ -6,6 +6,9 @@ import { getOfferLetter } from "../api";
 // inputClass and labelClass: the same look for every box and label on this page, so we do not repeat long class names.
 const inputClass = "w-full border border-line bg-paper text-ink rounded-md px-3 py-2 text-sm";
 const labelClass = "block text-sm font-semibold mb-1";
+// primaryButtonClass: the green button look. secondaryButtonClass: the white button with a border.
+const primaryButtonClass = "bg-primary text-white rounded-md px-5 py-2.5 text-sm font-semibold";
+const secondaryButtonClass = "border border-line bg-paper text-ink rounded-md px-3 py-1.5 text-sm font-semibold";
 
 // OfferLetter: the page where the user picks a person, writes the contract details, and gets the offer letter from the backend.
 function OfferLetter() {
@@ -98,7 +101,7 @@ function OfferLetter() {
           </div>
 
           {/* Write the letter button: starts handleWrite, which asks the backend. */}
-          <button onClick={handleWrite} className="mt-6 bg-primary text-white rounded-md px-5 py-2.5 text-sm font-semibold">
+          <button onClick={handleWrite} className={`mt-6 ${primaryButtonClass}`}>
             {t("offerLetterPage.writeLetter")}
           </button>
 
@@ -116,7 +119,7 @@ function OfferLetter() {
           <div className="flex items-center justify-between">
             <h2 className="font-bold">{t("offerLetterPage.preview")}</h2>
             <div className="flex gap-2">
-              <button onClick={handleCopy} className="border border-line bg-paper text-ink rounded-md px-3 py-1.5 text-sm font-semibold">
+              <button onClick={handleCopy} className={secondaryButtonClass}>
                 {t("offerLetterPage.copy")}
               </button>
               <button onClick={handleDownload} className="bg-primary text-white rounded-md px-3 py-1.5 text-sm font-semibold">
