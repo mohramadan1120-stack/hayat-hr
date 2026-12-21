@@ -1,18 +1,28 @@
 import { useTranslation } from "react-i18next";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useContext } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { EmployeesContext } from "../context/EmployeesContext";
+import { updateEmployee, addEmployee } from "../api";
 
 // teamNames turns the team key from the form (like "peopleAndCulture") back into the full team text (like "People and Culture"), so the new person is saved the same way as the other people.
 const teamNames = { finance: "Finance", peopleAndCulture: "People and Culture", technology: "Technology", operations: "Operations", sales: "Sales" };
 // teamKeys connects the team text from the data to the translation key. so the same team text can be compared with the dropdown value and translated
-const teamKeys = { Finance: "finance", "People and Culture": "peopleAndCulture", Technology: "technology", Operations: "operations", Sales: "sales" };
+const teamKeys = { Finance: "finance", "People and Culture": "peopleAndCulture", "Human Resources": "peopleAndCulture", Technology: "technology", IT: "technology", Operations: "operations", Sales: "sales" };
 // inputClass and labelClass hold the shared styles of the form boxes and labels, so every field looks the same and the style is easy to change.
 const inputClass = "border-line border rounded-md bg-content px-3 h-9.5 text-ink w-full";
 const labelClass = "block text-sm font-semibold mb-1";
 // sectionClass is the style of the section titles (Personal details, Job, ...).
 const sectionClass = "font-bold text-xl mt-8 border-t border-line pt-6";
+
+// getNextEmployeeId: looks at all the Employee IDs (like "E104"), finds the biggest number, and gives back the next ID (like "E106").
+function getNextEmployeeId(employees) {
+  // Cut the first letter of each ID, and turn the rest into a real number: "E105" becomes 105.
+  const numbers = employees.map((employee) => Number(employee.employeeId.slice(1)));
+  // Math.max finds the biggest number in the list. The three dots open the list into separate numbers.
+  const biggest = Math.max(0, ...numbers);
+  return "E" + (biggest + 1);
+}
 
 // AddPerson: the page where the user fills in the details of a new employee.
 function AddPerson() {
@@ -23,14 +33,21 @@ function AddPerson() {
   const personToEdit = employees.find((employee) => employee.id === Number(id));
 
   // One state for each box of the form. When we edit, the start value comes from the person; when we add, it is empty.
-  const [employeeId, setEmployeeId] = useState(personToEdit ? personToEdit.employeeId : "");
+  const [employeeId, setEmployeeId] = useState(personToEdit ? personToEdit.employeeId : getNextEmployeeId(employees));
+  // When the list of people arrives or changes, and we are adding a new person, fill the Employee ID with the next number.
+  useEffect(() => {
+    if (!personToEdit) {
+      setEmployeeId(getNextEmployeeId(employees));
+    }
+  }, [employees, personToEdit]);
+
   const [firstName, setFirstName] = useState(personToEdit ? personToEdit.firstName : "");
   const [lastName, setLastName] = useState(personToEdit ? personToEdit.lastName : "");
   const [email, setEmail] = useState(personToEdit?.email ?? "");
   const [phoneNumber, setPhoneNumber] = useState(personToEdit?.phoneNumber ?? "");
   const [jobTitle, setJobTitle] = useState(personToEdit ? personToEdit.jobTitle : "");
   const [team, setTeam] = useState(personToEdit ? teamKeys[personToEdit.departmentName] : "finance");
-  const [hireDate, setHireDate] = useState(personToEdit ? personToEdit.hireDate : "");
+  const [hireDate, setHireDate] = useState(personToEdit?.hireDate?.slice(0, 10) ?? "");
   const [basicSalary, setBasicSalary] = useState(personToEdit ? personToEdit.basicSalary : "");
   const [houseAllowance, setHouseAllowance] = useState(personToEdit?.houseAllowance ?? "");
   const [vehicleAllowance, setVehicleAllowance] = useState(personToEdit?.vehicleAllowance ?? "");
@@ -38,12 +55,12 @@ function AddPerson() {
   const [mobileAllowance, setMobileAllowance] = useState(personToEdit?.mobileAllowance ?? "");
   const [commission, setCommission] = useState(personToEdit?.commission ?? "");
   const [otherAllowance, setOtherAllowance] = useState(personToEdit?.otherAllowance ?? "");
-  const [lastReturnFromLeaveDate, setLastReturnFromLeaveDate] = useState(personToEdit?.lastReturnFromLeaveDate ?? "");
+  const [lastReturnFromLeaveDate, setLastReturnFromLeaveDate] = useState(personToEdit?.lastReturnFromLeaveDate?.slice(0, 10) ?? "");
   const [airTicketCycleYears, setAirTicketCycleYears] = useState(personToEdit?.airTicketCycleYears ?? 1);
-  const [lastTicketGivenDate, setLastTicketGivenDate] = useState(personToEdit?.lastTicketGivenDate ?? "");
+  const [lastTicketGivenDate, setLastTicketGivenDate] = useState(personToEdit?.lastTicketGivenDate?.slice(0, 10) ?? "");
 
   // handleSave: copies all the form answers into one object (personData), then replaces the old card (Edit) or adds a new person (Add), and goes back to People. The names match the backend fields.
-  function handleSave() {
+  async function handleSave() {
     const personData = {
       employeeId,
       firstName,
@@ -64,14 +81,16 @@ function AddPerson() {
       airTicketCycleYears: Number(airTicketCycleYears),
       lastTicketGivenDate: lastTicketGivenDate || null,
     };
-    // Edit road: copy the old card, write the new answers over it, then stop.
+    // Edit road: tell the backend first, wait for it, then update the list and stop.
     if (personToEdit) {
+      await updateEmployee(personToEdit.id, { ...personToEdit, ...personData });
       setEmployees(employees.map((employee) => (employee.id === personToEdit.id ? { ...employee, ...personData } : employee)));
       navigate("/people");
       return;
     }
-    // Add road: add a new person at the end of the list.
-    setEmployees([...employees, { id: Date.now(), ...personData }]);
+    // Add road: tell the backend first, wait for it, then add the saved person to the list. The saved person has the real id from the database.
+    const savedPerson = await addEmployee(personData);
+    setEmployees([...employees, savedPerson]);
     navigate("/people");
   }
   return (

@@ -3,13 +3,15 @@ import { useState } from "react";
 import { useContext } from "react";
 import { Link } from "react-router-dom";
 import { EmployeesContext } from "../context/EmployeesContext";
+import { deleteEmployee } from "../api";
 
 // avatarColors holds the background and letter colors for the name circles, in one place, so the style is easy to change.
 const avatarColors = ["bg-av1 text-av1-text", "bg-av2 text-av2-text", "bg-av3 text-av3-text", "bg-av4 text-av4-text"];
 // teamColors holds a dot color for each department, so the same team always gets the same color.
-const teamColors = { Finance: "bg-primary", "People and Culture": "bg-clay", Technology: "bg-tech", Operations: "bg-ops", Sales: "bg-sales" };
+const teamColors = { Finance: "bg-primary", "People and Culture": "bg-clay", "Human Resources": "bg-clay", Technology: "bg-tech", IT: "bg-tech", Operations: "bg-ops", Sales: "bg-sales" };
 // teamKeys connects the team text from the data to the translation key. so the same team text can be compared with the dropdown value and translated
-const teamKeys = { Finance: "finance", "People and Culture": "peopleAndCulture", Technology: "technology", Operations: "operations", Sales: "sales" };
+const teamKeys = { Finance: "finance", "People and Culture": "peopleAndCulture", "Human Resources": "peopleAndCulture", Technology: "technology", IT: "technology", Operations: "operations", Sales: "sales" };
+
 // People: it shows the title, later, the table of employees. We use it to create, update, and delete employees
 function People() {
   const { employees, setEmployees } = useContext(EmployeesContext);
@@ -21,8 +23,9 @@ function People() {
   const [personToDelete, setPersonToDelete] = useState(null);
   const filteredEmployees = employees.filter((employee) => (selectedTeam === "all" || teamKeys[employee.departmentName] === selectedTeam) && `${employee.firstName} ${employee.lastName}`.toLowerCase().includes(search));
 
-  // handleRemove: removes the person with this id from the shared list, then closes the popup, so the table stays correct and the popup does not stay open.
-  function handleRemove(id) {
+  // handleRemove: first tells the backend to delete the person, and waits for it. Then it removes the person from the shared list and closes the popup, so the table matches the database.
+  async function handleRemove(id) {
+    await deleteEmployee(id);
     setEmployees(employees.filter((employee) => employee.id !== id));
     setPersonToDelete(null);
   }
