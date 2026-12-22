@@ -54,3 +54,24 @@ export async function getEndOfService(id) {
   const data = await response.json();
   return data;
 }
+
+
+// calculateMonthlyDeductions: sends the attendance Excel file and the list of people to the backend. The backend answers with the deductions of each person.
+export async function calculateMonthlyDeductions(file, employees) {
+  // FormData: a form we build by code. It can carry a file and text together.
+  const formData = new FormData();
+  formData.append("attendanceFile", file);
+  // The backend reads the names with a capital first letter (EmployeeId, BasicSalary), so we change the first letter of every name.
+  const people = employees.map((person) => {
+    const converted = {};
+    for (const key in person) {
+      converted[key[0].toUpperCase() + key.slice(1)] = person[key];
+    }
+    return converted;
+  });
+  formData.append("employeesJson", JSON.stringify(people));
+  // We do not write a Content-Type header here: the browser writes it by itself, with the right boundary for the file.
+  const response = await fetch(`${API_URL}/attendence/calculate-monthly-deductions`, { method: "POST", body: formData });
+  const data = await response.json();
+  return data;
+}

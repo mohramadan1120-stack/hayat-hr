@@ -90,5 +90,36 @@
     "endOfService": "End of service",
     "endWhy": "{{years}} years of service, paid at 21 days of basic salary for each year. Nothing is paid before one full year.",
     "note": "These are estimates calculated by the server when you press Calculate. They change every day."
+  },
+  "attendancePage": {
+    "subtitle": "Upload the monthly attendance sheet and we will work out each person's deductions.",
+    "step1": "1. Attendance file",
+    "fileHint": "An Excel file with these columns: Employee ID, First name, Department, Date, Check in, Check out.",
+    "changeFile": "Change file",
+    "chooseFile": "Choose file",
+    "calculate": "Calculate deductions",
+    "step2": "2. Results",
+    "peopleChecked": "People checked",
+    "totalDeductions": "Total deductions",
+    "warnings": "Warnings",
+    "person": "Person",
+    "days": "Days",
+    "total": "Total",
+    "date": "Date",
+    "status": "Status",
+    "deduction": "Deduction",
+    "daysAffected_one": "{{count}} day affected",
+    "daysAffected_other": "{{count}} days affected",
+    "noDeductions": "No deductions",
+    "warningCount_one": "{{count}} warning",
+    "warningCount_other": "{{count}} warnings",
+    "amount": "QAR {{amount}}",
+    "statuses": {
+      "OnTime": "On time",
+      "LateL1": "Late, first level",
+      "LateL2Absent": "Late, counted as absent",
+      "AbsentNoRecord": "Absent, no record",
+      "MissingPunch": "Missing punch"
+    }
   }
 }

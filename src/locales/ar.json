@@ -90,5 +90,43 @@
     "endOfService": "نهاية الخدمة",
     "endWhy": "{{years}} سنة خدمة، بواقع 21 يوماً من الراتب الأساسي عن كل سنة. لا يُدفع شيء قبل إكمال سنة كاملة.",
     "note": "هذه الأرقام تقديرية يحسبها الخادم عند الضغط على احسب، وتتغير كل يوم."
+  },
+  "attendancePage": {
+    "subtitle": "ارفع ملف الحضور الشهري وسنحسب خصومات كل موظف.",
+    "step1": "1. ملف الحضور",
+    "fileHint": "ملف Excel بهذه الأعمدة: الرقم الوظيفي، الاسم الأول، القسم، التاريخ، وقت الحضور، وقت الانصراف.",
+    "changeFile": "تغيير الملف",
+    "chooseFile": "اختيار ملف",
+    "calculate": "احسب الخصومات",
+    "step2": "2. النتائج",
+    "peopleChecked": "عدد الموظفين",
+    "totalDeductions": "إجمالي الخصومات",
+    "warnings": "التنبيهات",
+    "person": "الموظف",
+    "days": "الأيام",
+    "total": "الإجمالي",
+    "date": "التاريخ",
+    "status": "الحالة",
+    "deduction": "الخصم",
+    "daysAffected_zero": "لا أيام متأثرة",
+    "daysAffected_one": "يوم واحد متأثر",
+    "daysAffected_two": "يومان متأثران",
+    "daysAffected_few": "{{count}} أيام متأثرة",
+    "daysAffected_many": "{{count}} يومًا متأثرًا",
+    "daysAffected_other": "{{count}} يوم متأثر",
+    "noDeductions": "لا خصومات",
+    "warningCount_one": "تنبيه واحد",
+    "warningCount_two": "تنبيهان",
+    "warningCount_few": "{{count}} تنبيهات",
+    "warningCount_many": "{{count}} تنبيهًا",
+    "warningCount_other": "{{count}} تنبيه",
+    "amount": "{{amount}} ر.ق",
+    "statuses": {
+      "OnTime": "في الموعد",
+      "LateL1": "تأخير، المستوى الأول",
+      "LateL2Absent": "تأخير، يُحسب غياباً",
+      "AbsentNoRecord": "غياب بدون تسجيل",
+      "MissingPunch": "بصمة ناقصة"
+    }
   }
 }
