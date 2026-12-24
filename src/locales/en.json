@@ -121,5 +121,20 @@
       "AbsentNoRecord": "Absent, no record",
       "MissingPunch": "Missing punch"
     }
+  },
+    "settingsPage": {
+    "subtitle": "These choices are saved in this browser only.",
+    "language": "Language",
+    "languageHint": "Choose the language of the screens. Arabic flips the layout to right to left.",
+    "english": "English",
+    "ltr": "Left to right",
+    "arabic": "العربية",
+    "rtl": "Right to left",
+    "appearance": "Appearance",
+    "appearanceHint": "Light, dark, or follow your device. The sun and moon button in the header does the same.",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System",
+    "systemHint": "Follows your device"
   }
 }

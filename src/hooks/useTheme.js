@@ -1,13 +1,9 @@
-import { useState, useEffect } from "react";
+import { useContext } from "react";
+import { ThemeContext } from "../context/ThemeContext";
 
-// useTheme: remembers light or dark, applies it to the page, and saves it for the next visit.
+// useTheme: gives the shared theme and setTheme from the ThemeProvider, so every component sees the same value.
 function useTheme() {
-  const [theme, setTheme] = useState(localStorage.getItem("theme") || "light");
-  useEffect(() => {
-    document.documentElement.classList.toggle("dark", theme === "dark");
-    localStorage.setItem("theme", theme);
-  }, [theme]);
-  return { theme, setTheme };
+  return useContext(ThemeContext);
 }
 
 export default useTheme;
