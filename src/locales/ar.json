@@ -129,7 +129,7 @@
       "MissingPunch": "بصمة ناقصة"
     }
   },
-    "settingsPage": {
+  "settingsPage": {
     "subtitle": "تُحفظ هذه الاختيارات في هذا المتصفح فقط.",
     "language": "اللغة",
     "languageHint": "اختر لغة الشاشات. العربية تقلب الصفحة من اليمين إلى اليسار.",
@@ -143,5 +143,13 @@
     "dark": "داكن",
     "system": "النظام",
     "systemHint": "يتبع جهازك"
+  },
+  "overviewPage": {
+    "subtitle": "نظرة سريعة على فريقك هذا الشهر.",
+    "totalPeople": "إجمالي الموظفين",
+    "teams": "الأقسام",
+    "hiredThisMonth": "عُيّنوا هذا الشهر",
+    "recentlyAdded": "أُضيفوا حديثاً",
+    "noPeople": "لا يوجد موظفون بعد"
   }
 }
