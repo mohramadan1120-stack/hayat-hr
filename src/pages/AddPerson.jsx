@@ -5,6 +5,7 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import { EmployeesContext } from "../context/EmployeesContext";
 import { updateEmployee, addEmployee } from "../api";
 import toast from "react-hot-toast";
+import { getNextEmployeeId } from "../utils/employeeId";
 
 // teamNames turns the team key from the form (like "peopleAndCulture") back into the full team text (like "People and Culture"), so the new person is saved the same way as the other people.
 const teamNames = { finance: "Finance", peopleAndCulture: "People and Culture", technology: "Technology", operations: "Operations", sales: "Sales" };
@@ -15,15 +16,6 @@ const inputClass = "border-line border rounded-md bg-content px-3 h-9.5 text-ink
 const labelClass = "block text-sm font-semibold mb-1";
 // sectionClass is the style of the section titles (Personal details, Job, ...).
 const sectionClass = "font-bold text-xl mt-8 border-t border-line pt-6";
-
-// getNextEmployeeId: looks at all the Employee IDs (like "E104"), finds the biggest number, and gives back the next ID (like "E106").
-function getNextEmployeeId(employees) {
-  // Cut the first letter of each ID, and turn the rest into a real number: "E105" becomes 105.
-  const numbers = employees.map((employee) => Number(employee.employeeId.slice(1)));
-  // Math.max finds the biggest number in the list. The three dots open the list into separate numbers.
-  const biggest = Math.max(0, ...numbers);
-  return "E" + (biggest + 1);
-}
 
 // AddPerson: the page where the user fills in the details of a new employee.
 function AddPerson() {
