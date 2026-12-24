@@ -2,6 +2,7 @@ import { useState, useContext } from "react";
 import { useTranslation } from "react-i18next";
 import { EmployeesContext } from "../context/EmployeesContext";
 import { calculateMonthlyDeductions } from "../api";
+import toast from "react-hot-toast";
 
 // Attendance: the page where the user uploads the monthly Excel file and gets each person's deductions from the backend.
 function Attendance() {
@@ -12,6 +13,8 @@ function Attendance() {
   const [file, setFile] = useState(null);
   // results: the answer from the backend, one item for each person. It starts as null, because nothing was calculated yet.
   const [results, setResults] = useState(null);
+  // loading: true while we wait for the backend. It starts as false.
+  const [loading, setLoading] = useState(false);
 
   // handleFileChange: runs when the user chooses a file. It saves the first chosen file in the file state.
   function handleFileChange(e) {
@@ -22,10 +25,20 @@ function Attendance() {
   async function handleCalculate() {
     // If no file is chosen, stop here. The backend needs the Excel file.
     if (file === null) return;
-    // await: wait here until the backend answers.
-    const data = await calculateMonthlyDeductions(file, employees);
-    // Put the answer in the state, so the page can show it.
-    setResults(data);
+    // loading true: the button shows "Calculating..." and is locked.
+    setLoading(true);
+    // try and catch: if the backend refuses or is off, the code jumps to catch and the user sees a red message.
+    try {
+      // await: wait here until the backend answers.
+      const data = await calculateMonthlyDeductions(file, employees);
+      // Put the answer in the state, so the page can show it.
+      setResults(data);
+    } catch {
+      toast.error(t("peoplePage.errorToast"));
+    } finally {
+      // finally runs always, after try or after catch. So the button is opened again in both cases.
+      setLoading(false);
+    }
   }
 
   // The three summary numbers are calculated from results, so they need no states of their own.
@@ -60,8 +73,9 @@ function Attendance() {
           {file && <p className="mt-2 text-soft text-xs">{file.name}</p>}
         </div>
 
-        <button onClick={handleCalculate} className="mt-6 bg-primary text-white rounded-md px-5 py-2.5 text-sm font-semibold">
-          {t("attendancePage.calculate")}
+        {/* disabled: while the server is working, the button is locked, so the user cannot press it twice. */}
+        <button onClick={handleCalculate} disabled={loading} className="mt-6 bg-primary text-white rounded-md px-5 py-2.5 text-sm font-semibold disabled:opacity-60">
+          {loading ? t("attendancePage.calculating") : t("attendancePage.calculate")}
         </button>
       </section>
 

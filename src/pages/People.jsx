@@ -4,6 +4,7 @@ import { useContext } from "react";
 import { Link } from "react-router-dom";
 import { EmployeesContext } from "../context/EmployeesContext";
 import { deleteEmployee } from "../api";
+import toast from "react-hot-toast";
 
 // avatarColors holds the background and letter colors for the name circles, in one place, so the style is easy to change.
 const avatarColors = ["bg-av1 text-av1-text", "bg-av2 text-av2-text", "bg-av3 text-av3-text", "bg-av4 text-av4-text"];
@@ -23,11 +24,17 @@ function People() {
   const [personToDelete, setPersonToDelete] = useState(null);
   const filteredEmployees = employees.filter((employee) => (selectedTeam === "all" || teamKeys[employee.departmentName] === selectedTeam) && `${employee.firstName} ${employee.lastName}`.toLowerCase().includes(search));
 
-  // handleRemove: first tells the backend to delete the person, and waits for it. Then it removes the person from the shared list and closes the popup, so the table matches the database.
   async function handleRemove(id) {
-    await deleteEmployee(id);
-    setEmployees(employees.filter((employee) => employee.id !== id));
-    setPersonToDelete(null);
+    // try and catch: if the backend refuses or is off, the code jumps to catch and the user sees a red message.
+    try {
+      await deleteEmployee(id);
+      setEmployees(employees.filter((employee) => employee.id !== id));
+      setPersonToDelete(null);
+      toast.success(t("peoplePage.removedToast"));
+    } catch {
+      // The popup stays open, so the user can try again or press Cancel.
+      toast.error(t("peoplePage.errorToast"));
+    }
   }
   return (
     <>

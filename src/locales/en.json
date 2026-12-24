@@ -52,6 +52,10 @@
     "removeTitle": "Remove this person?",
     "removeWarning": "Their record will be deleted for good, and this cannot be undone.",
     "removePerson": "Remove person",
+    "removedToast": "Person removed",
+    "addedToast": "Person added",
+    "updatedToast": "Person updated",
+    "errorToast": "Something went wrong. Please check the server and try again.",
     "teams": {
       "finance": "Finance",
       "peopleAndCulture": "People and Culture",
@@ -114,6 +118,7 @@
     "warningCount_one": "{{count}} warning",
     "warningCount_other": "{{count}} warnings",
     "amount": "QAR {{amount}}",
+    "calculating": "Calculating...",
     "statuses": {
       "OnTime": "On time",
       "LateL1": "Late, first level",

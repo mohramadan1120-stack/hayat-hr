@@ -4,6 +4,7 @@ import { useContext } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { EmployeesContext } from "../context/EmployeesContext";
 import { updateEmployee, addEmployee } from "../api";
+import toast from "react-hot-toast";
 
 // teamNames turns the team key from the form (like "peopleAndCulture") back into the full team text (like "People and Culture"), so the new person is saved the same way as the other people.
 const teamNames = { finance: "Finance", peopleAndCulture: "People and Culture", technology: "Technology", operations: "Operations", sales: "Sales" };
@@ -81,17 +82,25 @@ function AddPerson() {
       airTicketCycleYears: Number(airTicketCycleYears),
       lastTicketGivenDate: lastTicketGivenDate || null,
     };
-    // Edit road: tell the backend first, wait for it, then update the list and stop.
-    if (personToEdit) {
-      await updateEmployee(personToEdit.id, { ...personToEdit, ...personData });
-      setEmployees(employees.map((employee) => (employee.id === personToEdit.id ? { ...employee, ...personData } : employee)));
+    // try and catch: the code in try runs normally. If the backend is off or refuses, JavaScript jumps to catch, and we show a red message instead of failing silently.
+    try {
+      // Edit road: tell the backend first, wait for it, then update the list and stop.
+      if (personToEdit) {
+        await updateEmployee(personToEdit.id, { ...personToEdit, ...personData });
+        setEmployees(employees.map((employee) => (employee.id === personToEdit.id ? { ...employee, ...personData } : employee)));
+        toast.success(t("peoplePage.updatedToast"));
+        navigate("/people");
+        return;
+      }
+      // Add road: tell the backend first, wait for it, then add the saved person to the list. The saved person has the real id from the database.
+      const savedPerson = await addEmployee(personData);
+      setEmployees([...employees, savedPerson]);
+      toast.success(t("peoplePage.addedToast"));
       navigate("/people");
-      return;
+    } catch {
+      // Something failed (for example the backend is off): show a red message and stay on the form, so the user keeps his answers.
+      toast.error(t("peoplePage.errorToast"));
     }
-    // Add road: tell the backend first, wait for it, then add the saved person to the list. The saved person has the real id from the database.
-    const savedPerson = await addEmployee(personData);
-    setEmployees([...employees, savedPerson]);
-    navigate("/people");
   }
   return (
     <>

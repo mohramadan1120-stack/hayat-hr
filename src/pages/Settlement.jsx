@@ -2,12 +2,13 @@ import { useState, useContext } from "react";
 import { useTranslation } from "react-i18next";
 import { EmployeesContext } from "../context/EmployeesContext";
 import { getLeaveAllowance, getEndOfService } from "../api";
+import toast from "react-hot-toast";
 
 // inputClass and labelClass: the same look for the Person list and its label, so we do not repeat long class names.
 const inputClass = "w-full border border-line bg-paper text-ink rounded-md px-3 py-2 text-sm";
 const labelClass = "block text-sm font-semibold mb-1";
 // primaryButtonClass: the green button look, used by both buttons on this page.
-const primaryButtonClass = "bg-primary text-white rounded-md px-5 py-2.5 text-sm font-semibold";
+const primaryButtonClass = "bg-primary text-white rounded-md px-5 py-2.5 text-sm font-semibold disabled:opacity-60";
 
 // Settlement: the page where the user picks a person and gets the leave allowance and the air ticket status from the backend.
 function Settlement() {
@@ -20,20 +21,39 @@ function Settlement() {
   const [result, setResult] = useState(null);
   // endOfService: the second answer from the backend (years of service and end of service money). It starts as null too.
   const [endOfService, setEndOfService] = useState(null);
+  // loading: true while we wait for the backend. It starts as false.
+  const [loading, setLoading] = useState(false);
 
   // handleLeave: runs when the user presses the leave button. It asks only the leave address and saves the answer in result.
   async function handleLeave() {
     // If nobody is chosen, stop here. The backend needs a person id.
     if (personId === "") return;
-    const data = await getLeaveAllowance(personId);
-    setResult(data);
+    // loading true: the buttons are locked while we wait.
+    setLoading(true);
+    // try and catch: if the backend refuses or is off, the code jumps to catch and the user sees a red message.
+    try {
+      const data = await getLeaveAllowance(personId);
+      setResult(data);
+    } catch {
+      toast.error(t("peoplePage.errorToast"));
+    } finally {
+      // finally runs always, so the buttons are opened again after success or error.
+      setLoading(false);
+    }
   }
 
   // handleEndOfService: runs when the user presses the end of service button. It asks only the end of service address and saves the answer in endOfService.
   async function handleEndOfService() {
     if (personId === "") return;
-    const data = await getEndOfService(personId);
-    setEndOfService(data);
+    setLoading(true);
+    try {
+      const data = await getEndOfService(personId);
+      setEndOfService(data);
+    } catch {
+      toast.error(t("peoplePage.errorToast"));
+    } finally {
+      setLoading(false);
+    }
   }
 
   // info: the person's facts (employeeInfo) from whichever answer came first. Both answers have the same employeeInfo.
@@ -62,12 +82,12 @@ function Settlement() {
         </select>
       </div>
 
-      {/* Two buttons: each one asks the backend for only its own calculation. */}
       <div className="mt-6 flex flex-wrap gap-3">
-        <button onClick={handleLeave} className={primaryButtonClass}>
+        {/* disabled: while the server is working, both buttons are locked, so the user cannot press them twice. */}
+        <button onClick={handleLeave} disabled={loading} className={primaryButtonClass}>
           {t("settlementPage.leaveAllowance")}
         </button>
-        <button onClick={handleEndOfService} className={primaryButtonClass}>
+        <button onClick={handleEndOfService} disabled={loading} className={primaryButtonClass}>
           {t("settlementPage.endOfService")}
         </button>
       </div>

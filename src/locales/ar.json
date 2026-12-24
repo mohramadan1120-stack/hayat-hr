@@ -52,6 +52,10 @@
     "removeTitle": "حذف هذا الشخص؟",
     "removeWarning": "سيتم حذف سجله نهائياً ولا يمكن التراجع عن ذلك.",
     "removePerson": "حذف الموظف",
+    "removedToast": "تم حذف الشخص",
+    "addedToast": "تمت إضافة الموظف",
+    "updatedToast": "تم تحديث بيانات الموظف",
+    "errorToast": "حدث خطأ. تحقق من الخادم وحاول مرة أخرى.",
     "teams": {
       "finance": "المالية",
       "peopleAndCulture": "الموارد البشرية",
@@ -121,6 +125,7 @@
     "warningCount_many": "{{count}} تنبيهًا",
     "warningCount_other": "{{count}} تنبيه",
     "amount": "{{amount}} ر.ق",
+    "calculating": "جارٍ الحساب...",
     "statuses": {
       "OnTime": "في الموعد",
       "LateL1": "تأخير، المستوى الأول",
