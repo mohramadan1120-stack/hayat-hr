@@ -1,6 +1,7 @@
 const API_URL = "https://localhost:7289/api";
 
-// checkResponse: fetch does not fail when the backend answers 400 or 500, so we check response.ok ourselves. If the answer is not OK, we throw an error, and the catch in the page shows the red message.
+// checkResponse: fetch does not fail when the backend answers 400 or 500, so we check response.ok ourselves. 
+// If the answer is not OK, we throw an error, and the catch in the page shows the red message.
 function checkResponse(response) {
   if (!response.ok) {
     throw new Error(`The server answered with status ${response.status}`);

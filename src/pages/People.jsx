@@ -22,7 +22,8 @@ function People() {
   const search = searchText.toLowerCase();
   const [selectedTeam, setSelectedTeam] = useState("all");
   const [personToDelete, setPersonToDelete] = useState(null);
-  const filteredEmployees = employees.filter((employee) => (selectedTeam === "all" || teamKeys[employee.departmentName] === selectedTeam) && `${employee.firstName} ${employee.lastName}`.toLowerCase().includes(search));
+  const filteredEmployees = employees.filter((employee) => (selectedTeam === "all" || teamKeys[employee.departmentName] === selectedTeam) && 
+  `${employee.firstName} ${employee.lastName}`.toLowerCase().includes(search));
 
   async function handleRemove(id) {
     // try and catch: if the backend refuses or is off, the code jumps to catch and the user sees a red message.

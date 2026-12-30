@@ -52,7 +52,8 @@ function AddPerson() {
   const [airTicketCycleYears, setAirTicketCycleYears] = useState(personToEdit?.airTicketCycleYears ?? 1);
   const [lastTicketGivenDate, setLastTicketGivenDate] = useState(personToEdit?.lastTicketGivenDate?.slice(0, 10) ?? "");
 
-  // handleSave: copies all the form answers into one object (personData), then replaces the old card (Edit) or adds a new person (Add), and goes back to People. The names match the backend fields.
+  // handleSave: copies all the form answers into one object (personData), then replaces the old card (Edit) or adds a new person (Add), and goes back to People. 
+  // The names match the backend fields.
   async function handleSave() {
     const personData = {
       employeeId,

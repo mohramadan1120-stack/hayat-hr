@@ -14,7 +14,7 @@
     "joined": "Joined",
     "basicSalary": "Basic salary",
     "AddPerson": "Add a person",
-    "subtitle": "24 people across 5 teams. Pick someone to see their pay and leave details.",
+    "subtitle": "Pick someone to see their pay and leave details.",
     "searchPlaceholder": "Search by name or ID",
     "allTeams": "All teams",
     "edit": "Edit",
@@ -78,6 +78,7 @@
     "preview": "Preview",
     "copy": "Copy",
     "download": "Download",
+    "copied": "Letter copied",
     "previewEmpty": "The letter will appear here."
   },
   "settlementPage": {

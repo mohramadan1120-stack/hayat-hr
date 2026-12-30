@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import { useState, useContext } from "react";
 import { EmployeesContext } from "../context/EmployeesContext";
 import { getOfferLetter } from "../api";
+import toast from "react-hot-toast";
 
 // inputClass and labelClass: the same look for every box and label on this page, so we do not repeat long class names.
 const inputClass = "w-full border border-line bg-paper text-ink rounded-md px-3 py-2 text-sm";
@@ -22,6 +23,7 @@ function OfferLetter() {
   const [travelRoute, setTravelRoute] = useState("Doha/Home/Doha");
   // letter: the text that comes back from the backend. It starts empty, because no letter was written yet.
   const [letter, setLetter] = useState("");
+  const [letterFor, setLetterFor] = useState("");
 
   // handleWrite: runs when the user presses "Write the letter". It asks the backend for the letter and saves the text in the letter state.
   async function handleWrite() {
@@ -31,6 +33,9 @@ function OfferLetter() {
     const text = await getOfferLetter(personId, contractTerms, travelRoute);
     // Put the text in the state, so the page can show it.
     setLetter(text);
+    // person: the person that the letter is written for, found in the shared list by the chosen id. Number() is needed because the list gives text, but the id is a number.
+    const person = employees.find((e) => e.id === Number(personId));
+    setLetterFor(`${person.firstName} ${person.lastName}`.replaceAll(" ", "-"));
   }
 
   // handleCopy: copies the letter text to the clipboard, so the user can paste it in Word or in a message.
@@ -39,6 +44,7 @@ function OfferLetter() {
     if (letter === "") return;
     // navigator.clipboard.writeText: the browser's own tool to put text in the clipboard. We wait for it with await.
     await navigator.clipboard.writeText(letter);
+    toast.success(t("offerLetterPage.copied"));
   }
 
   // handleDownload: saves the letter as a text file on the user's computer.
@@ -52,7 +58,7 @@ function OfferLetter() {
     // We make a hidden link, tell it the file name, and click it by code.
     const link = document.createElement("a");
     link.href = url;
-    link.download = "offer-letter.txt";
+    link.download = `offer-letter-${letterFor}.txt`;
     link.click();
     // revokeObjectURL: remove the temporary address, because we do not need it anymore.
     URL.revokeObjectURL(url);
